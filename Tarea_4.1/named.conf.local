@@ -1,0 +1,13 @@
+// Declaración de zonas DNS autoritativas para redcorp.local
+
+// Zona directa: resuelve nombres de dominio/host a direcciones IPv4
+zone "redcorp.local" {
+    type master;
+    file "/etc/bind/db.redcorp.local";
+};
+
+// Zona inversa: resuelve direcciones IPv4 (192.168.50.x) a nombres (PTR)
+zone "50.168.192.in-addr.arpa" {
+    type master;
+    file "/etc/bind/db.rev";
+};

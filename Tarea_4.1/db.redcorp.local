@@ -1,0 +1,25 @@
+; Zona directa para el dominio corporativo redcorp.local
+$TTL    604800
+@       IN      SOA     srv-infra.redcorp.local. admin.redcorp.local. (
+                              2         ; Serial
+                         604800         ; Refresh
+                          86400         ; Retry
+                        2419200         ; Expire
+                         604800 )       ; Negative Cache TTL
+;
+; Servidor de nombres autoritativo (NS)
+@       IN      NS      srv-infra.redcorp.local.
+
+; Registro MX (Servidor de correo del dominio)
+@       IN      MX      10 mail.redcorp.local.
+
+; Registros tipo A (Nombre -> IP)
+srv-infra   IN      A       192.168.50.10
+ns1         IN      A       192.168.50.10
+mail        IN      A       192.168.50.10
+pc-zorin    IN      A       192.168.50.100
+
+; Registros tipo CNAME (Alias hacia hosts con registro A)
+www         IN      CNAME   srv-infra.redcorp.local.
+intranet    IN      CNAME   srv-infra.redcorp.local.
+ftp         IN      CNAME   srv-infra.redcorp.local.

@@ -1,0 +1,20 @@
+// Opciones globales del servidor DNS BIND9
+options {
+    directory "/var/cache/bind";
+
+    // Permitir consultas recursivas únicamente desde la red corporativa y localhost
+    allow-query { localhost; 192.168.50.0/24; };
+    recursion yes;
+
+    // Reenviadores (forwarders) para resolver dominios externos
+    forwarders {
+        8.8.8.8;
+        1.1.1.1;
+    };
+
+    dnssec-validation auto;
+
+    // Escuchar en loopback y en la IP estática del servidor
+    listen-on { 127.0.0.1; 192.168.50.10; };
+    listen-on-v6 { none; };
+};
