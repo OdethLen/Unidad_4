@@ -1,0 +1,47 @@
+# Configuración principal de Postfix - redcorp.local
+myhostname = mail.redcorp.local
+mydomain = redcorp.local
+myorigin = $mydomain
+mydestination = $myhostname, srv-infra.redcorp.local, localhost.localdomain, localhost, $mydomain
+
+relayhost =
+mynetworks = 127.0.0.0/8 [::ffff:127.0.0.0]/104 [::1]/128 192.168.50.0/24
+inet_interfaces = all
+inet_protocols = ipv4
+
+# Buzones en formato Maildir dentro del home de cada usuario
+home_mailbox = Maildir/
+mailbox_command =
+
+# Seguridad y TLS (SMTP entrante y saliente)
+smtpd_banner = $myhostname ESMTP $mail_name (Ubuntu)
+biff = no
+append_dot_mydomain = no
+readme_directory = no
+compatibility_level = 3.6
+
+smtpd_tls_cert_file = /etc/ssl/certs/redcorp.local.crt
+smtpd_tls_key_file = /etc/ssl/private/redcorp.local.key
+smtpd_use_tls = yes
+smtpd_tls_security_level = may
+smtpd_tls_auth_only = yes
+
+smtp_tls_cert_file = /etc/ssl/certs/redcorp.local.crt
+smtp_tls_key_file = /etc/ssl/private/redcorp.local.key
+smtp_tls_security_level = may
+smtp_tls_CAfile = /etc/ssl/certs/redcorp.local.crt
+
+# Autenticación SASL vía Dovecot
+smtpd_sasl_type = dovecot
+smtpd_sasl_path = private/auth
+smtpd_sasl_auth_enable = yes
+smtpd_sasl_security_options = noanonymous
+smtpd_sasl_local_domain = $myhostname
+
+smtpd_recipient_restrictions =
+    permit_mynetworks,
+    permit_sasl_authenticated,
+    reject_unauth_destination
+
+alias_maps = hash:/etc/aliases
+alias_database = hash:/etc/aliases

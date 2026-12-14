@@ -1,0 +1,16 @@
+$TTL    604800
+@       IN      SOA     srv-infra.redcorp.local. admin.redcorp.local. (
+                              3         ; Serial
+                         604800         ; Refresh
+                          86400         ; Retry
+                        2419200         ; Expire
+                         604800 )       ; Negative Cache TTL
+;
+@       IN      NS      srv-infra.redcorp.local.
+@       IN      MX  10  mail.redcorp.local.
+@       IN      TXT     "v=spf1 a mx ip4:192.168.50.10 ~all"
+
+srv-infra IN    A       192.168.50.10
+mail    IN      A       192.168.50.10
+www     IN      CNAME   srv-infra.redcorp.local.
+ftp     IN      CNAME   srv-infra.redcorp.local.
