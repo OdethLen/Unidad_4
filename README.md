@@ -1,4 +1,4 @@
-# Administración de Servidores — Unidad 4 (`redcorp.local`)
+# Administración de Servidores | Unidad 4 (`redcorp.local`)
 
 Repositorio de archivos de configuración y scripts correspondientes a las prácticas de la **Unidad 4** de **Administración de Servidores**. El proyecto implementa una infraestructura de servicios corporativos sobre Ubuntu Server para el dominio **`redcorp.local`** en la red **`192.168.50.0/24`**.
 
